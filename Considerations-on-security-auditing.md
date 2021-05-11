@@ -31,4 +31,4 @@ The rest of the contract's functionality is guaranteed by the ERC20 standard imp
 
 # The Migration  smart contract
 
-Is a single function contract which uses an audited standard implementation (OpenZeppelin ERC20) to transfer funds. Again, furthermore, it is important to note that, once the migration process is over, this contract will never hold funds again. Furthermore, while it is holding UNT tokens, the UNT token will be valueless because there will be no pool on UniSwap yet and the project will be just starting. So, in a way, there isn't a great security concern here as well.  
+Is a single function contract which uses an audited standard implementation (OpenZeppelin ERC20) to transfer funds. It is also important to note that, once the migration process is over, this contract will never hold funds again. Furthermore, during the period it will be holding UNT tokens, the UNT token will be valueless because there will be no pool on UniSwap yet and the project will be just starting. So, in a way, there isn't a great security concern here as well.  
