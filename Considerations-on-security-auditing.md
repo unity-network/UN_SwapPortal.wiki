@@ -26,8 +26,7 @@ If you trim away licensing and compiler version, all you're left with is a class
 
 `_mint(msg.sender, 12000000 * 10 ** decimals());`
 
-The rest of the contract's functionality is guaranteed by inheriting the ERC20 standard implementation of OpenZeppelin, a contract which has been audited and used countless times. The single statement makes this a fixed supply ERC20 token, since there is no way (in the ERC20 standard used) of calling "mint" from outside the contract. 
-
+The rest of the contract's functionality is guaranteed by inheriting the ERC20 standard implementation of OpenZeppelin, a contract which has been audited and used countless times. The single statement makes this a fixed supply ERC20 token, since there is no way (in the ERC20 standard used) of calling "mint" from outside the contract. And because this statement is inside the constructor, it can only be called once, at the exact moment of contract deployment.
 
 # The Migration  smart contract
 
