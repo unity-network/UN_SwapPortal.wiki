@@ -4,7 +4,7 @@ Security audits were created to help teams with great financial responsibility p
 
 The truth is that security audits nowadays are being held as a flag to holders, to imply the whole project is secure and the team is reliable. This is the first myth that needs to be debunked. Many teams are taking advantage of these flags and using them inappropriately, leaving a big part of their projects' codebase unaudited. Others, spend money auditing already audited code just to have that stamp glowing on their marketing pages. 
 
-And this is what needs to be solved before deciding what to audit in this project. 
+Intention needs to be clear before deciding what to audit in this project. 
 
 
 # The UNT token smart contract
@@ -28,3 +28,34 @@ If you take away compiler instructions, all you're left with is a single stateme
 
 The rest of the contract's functionality is guaranteed by the ERC20 standard implementation of OpenZeppelin, a contract which has been audited and used countless times. The single statement makes this a fixed supply ERC20 token, since there is no way (in the ERC20 standard used) of calling "mint" from outside the contract. 
 
+
+# The Migration  smart contract
+
+This is a single function contract: 
+
+`// SPDX-License-Identifier: MIT  `
+`pragma solidity ^0.8.4;  `
+
+`import "@openzeppelin/contracts/token/ERC20/ERC20.sol";`
+`import "@openzeppelin/contracts/access/Ownable.sol";`
+`import "@openzeppelin/contracts/utils/math/SafeMath.sol";`
+
+`contract TokenSwap {`
+    `using SafeMath for uint256;`
+    `uint256 public _arrayLimit = 250;`
+ 
+    `event MultiSend(uint256 total, address tokenAddress);`
+
+    `function multiSendERC20(address[] calldata receivers, uint256[] calldata amounts, address token) external  {`
+        `require(receivers.length == amounts.length, "Each receiver address must have exactly one correspondent amount to be sent");`
+        `require(receivers.length < _arrayLimit, "The given address list exceeds allowed size");`
+        `ERC20 _token = ERC20(token);`
+        `uint256 total = 0;`
+        
+        `for (uint256 i=0; i<receivers.length; i++) {`
+            `_token.transferFrom(msg.sender, receivers[i], amounts[i]);`
+            `total += amounts[i];`
+        `}`
+        `emit MultiSend(total, token);`
+    `}  `
+`}`
